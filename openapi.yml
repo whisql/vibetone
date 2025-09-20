@@ -1,0 +1,489 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Game API",
+        "title": "Game API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "games-test.datsteam.dev",
+    "basePath": "/api",
+    "paths": {
+        "/logs": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "player"
+                ],
+                "summary": "Player logs",
+                "responses": {}
+            }
+        },
+        "/longScan": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "player"
+                ],
+                "summary": "Use long scan",
+                "parameters": [
+                    {
+                        "description": "Long scan coordinates",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.LongScan"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.LongScanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/map": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "player"
+                ],
+                "summary": "Get map data",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.PlayerMap"
+                        }
+                    }
+                }
+            }
+        },
+        "/register": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "registration"
+                ],
+                "summary": "Player game registration",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.PlayerRegistration"
+                        }
+                    }
+                }
+            }
+        },
+        "/scan": {
+            "get": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "player"
+                ],
+                "summary": "Get scan data",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ScanResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/shipCommand": {
+            "post": {
+                "security": [
+                    {
+                        "ApiKeyAuth": []
+                    }
+                ],
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "player"
+                ],
+                "summary": "Send commands to ships",
+                "parameters": [
+                    {
+                        "description": "Ship commands",
+                        "name": "commands",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/dto.ShipsCommands"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.ShipCommandResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "dto.CannonShoot": {
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.EnemyShip": {
+            "type": "object",
+            "properties": {
+                "direction": {
+                    "type": "string"
+                },
+                "hp": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "playerName": {
+                    "type": "string"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "speed": {
+                    "type": "integer"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.Error": {
+            "type": "object",
+            "properties": {
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "dto.Island": {
+            "type": "object",
+            "properties": {
+                "map": {
+                    "description": "1 = суша, 0 = вода",
+                    "type": "array",
+                    "items": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    }
+                },
+                "start": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                }
+            }
+        },
+        "dto.LongScan": {
+            "type": "object",
+            "properties": {
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.LongScanResponse": {
+            "type": "object",
+            "properties": {
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Error"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "tick": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.PlayerMap": {
+            "type": "object",
+            "properties": {
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Error"
+                    }
+                },
+                "map": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "obstacles": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Island"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "dto.PlayerRegistration": {
+            "type": "object",
+            "properties": {
+                "lobbyEndsIn": {
+                    "description": "Time until the lobby ends in seconds (can be negative)",
+                    "type": "integer"
+                },
+                "name": {
+                    "description": "Player name",
+                    "type": "string"
+                },
+                "nextTurn": {
+                    "description": "Time until the next turn in seconds",
+                    "type": "number",
+                    "example": 0
+                },
+                "realm": {
+                    "description": "Current round name",
+                    "type": "string",
+                    "example": "realm-itest"
+                }
+            }
+        },
+        "dto.PlayerShip": {
+            "type": "object",
+            "properties": {
+                "acceleration": {
+                    "type": "integer"
+                },
+                "cannonCooldown": {
+                    "type": "integer"
+                },
+                "cannonCooldownLeft": {
+                    "type": "integer"
+                },
+                "cannonRadius": {
+                    "type": "integer"
+                },
+                "direction": {
+                    "type": "string"
+                },
+                "hitCount": {
+                    "type": "integer"
+                },
+                "hp": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "lastShoot": {
+                    "$ref": "#/definitions/dto.CannonShoot"
+                },
+                "maxAcceleration": {
+                    "type": "integer"
+                },
+                "maxSpeed": {
+                    "type": "integer"
+                },
+                "minSpeed": {
+                    "type": "integer"
+                },
+                "scanRadius": {
+                    "type": "integer"
+                },
+                "size": {
+                    "type": "integer"
+                },
+                "speed": {
+                    "type": "integer"
+                },
+                "traveledPath": {
+                    "type": "integer"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.ScanResponse": {
+            "type": "object",
+            "properties": {
+                "enemyShips": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.EnemyShip"
+                    }
+                },
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Error"
+                    }
+                },
+                "myShips": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.PlayerShip"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "tick": {
+                    "type": "integer"
+                },
+                "zone": {
+                    "$ref": "#/definitions/dto.Zone"
+                }
+            }
+        },
+        "dto.ShipCommand": {
+            "type": "object",
+            "properties": {
+                "acceleration": {
+                    "type": "integer"
+                },
+                "cannonShoot": {
+                    "$ref": "#/definitions/dto.CannonShoot"
+                },
+                "id": {
+                    "type": "string"
+                },
+                "rotate": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.ShipCommandResponse": {
+            "type": "object",
+            "properties": {
+                "errors": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.Error"
+                    }
+                },
+                "success": {
+                    "type": "boolean"
+                },
+                "tick": {
+                    "type": "integer"
+                }
+            }
+        },
+        "dto.ShipsCommands": {
+            "type": "object",
+            "properties": {
+                "ships": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/dto.ShipCommand"
+                    }
+                }
+            }
+        },
+        "dto.Zone": {
+            "type": "object",
+            "properties": {
+                "radius": {
+                    "type": "integer"
+                },
+                "x": {
+                    "type": "integer"
+                },
+                "y": {
+                    "type": "integer"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "ApiKeyAuth": {
+            "type": "apiKey",
+            "name": "X-Auth-Token",
+            "in": "header"
+        }
+    }
+}

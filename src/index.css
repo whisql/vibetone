@@ -1,0 +1,376 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Custom styles for the app */
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #111827;
+  color: #ffffff;
+}
+
+.top-bar {
+  background-color: #1f2937;
+  color: white;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.top-bar input, .top-bar select, .top-bar button {
+  padding: 0.5rem;
+  background-color: #374151;
+  border: 1px solid #4b5563;
+  border-radius: 0.25rem;
+  color: white;
+  font-size: 0.875rem;
+}
+
+.top-bar button {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.top-bar button:hover {
+  background-color: #4b5563;
+}
+
+.top-bar button.primary {
+  background-color: #3b82f6;
+}
+
+.top-bar button.primary:hover {
+  background-color: #2563eb;
+}
+
+.top-bar button.success {
+  background-color: #10b981;
+}
+
+.top-bar button.success:hover {
+  background-color: #059669;
+}
+
+.top-bar button.danger {
+  background-color: #ef4444;
+}
+
+.top-bar button.danger:hover {
+  background-color: #dc2626;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.sidebar {
+  background-color: #1f2937;
+  color: white;
+  padding: 1rem;
+  width: 300px;
+  min-width: 250px;
+  max-width: 400px;
+  height: 100%;
+  overflow-y: auto;
+  resize: horizontal;
+  border-right: 1px solid #374151;
+}
+
+.sidebar h3 {
+  font-size: 1.125rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.ship-card {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #4b5563;
+  background-color: #374151;
+  margin-bottom: 0.75rem;
+}
+
+.ship-card.warning {
+  border-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.ship-card .ship-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.ship-card .ship-id {
+  font-family: monospace;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.ship-card .ship-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.ship-card .ship-info .label {
+  color: #9ca3af;
+}
+
+.ship-card .ship-info .value {
+  font-family: monospace;
+}
+
+.ship-card .warning-text {
+  color: #fca5a5;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 0.5rem;
+}
+
+.storm-zone {
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  background-color: rgba(59, 130, 246, 0.1);
+  border: 1px solid #3b82f6;
+  border-radius: 0.5rem;
+}
+
+.storm-zone h4 {
+  font-size: 0.875rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.map-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 400px;
+  min-height: 0;
+  position: relative;
+}
+
+.map-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  min-height: 600px;
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.map-canvas {
+  border: 1px solid #374151;
+  cursor: crosshair;
+  width: 800px;
+  height: 600px;
+  flex-shrink: 0;
+}
+
+.map-controls {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.map-controls button {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  min-width: 60px;
+}
+
+.map-controls button.active {
+  background-color: #3b82f6;
+  color: white;
+  border-color: #2563eb;
+}
+
+.map-controls button.inactive {
+  background-color: #374151;
+  color: #d1d5db;
+  border-color: #4b5563;
+}
+
+.map-controls button.zoom {
+  background-color: #10b981;
+  color: white;
+  border-color: #059669;
+}
+
+.map-controls button.zoom:hover {
+  background-color: #059669;
+}
+
+.map-controls button.reset {
+  background-color: #f59e0b;
+  color: white;
+  border-color: #d97706;
+}
+
+.map-controls button.reset:hover {
+  background-color: #d97706;
+}
+
+.map-controls button:hover {
+  background-color: #4b5563;
+}
+
+.map-controls button:active {
+  transform: scale(0.95);
+}
+
+.map-info {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  color: white;
+  font-size: 0.875rem;
+}
+
+.map-info .storm-warning {
+  color: #fca5a5;
+}
+
+.bottom-logs {
+  background-color: #111827;
+  color: #10b981;
+  padding: 1rem;
+  height: 150px;
+  min-height: 100px;
+  max-height: 300px;
+  overflow-y: auto;
+  font-family: monospace;
+  font-size: 0.75rem;
+  resize: vertical;
+  border-top: 1px solid #374151;
+  flex-shrink: 0;
+}
+
+.bottom-logs .logs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.bottom-logs .logs-header h4 {
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.bottom-logs .logs-header button {
+  padding: 0.25rem 0.5rem;
+  background-color: #374151;
+  border: 1px solid #4b5563;
+  border-radius: 0.25rem;
+  color: white;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.bottom-logs .logs-header button:hover {
+  background-color: #4b5563;
+}
+
+.bottom-logs .log-entry {
+  font-size: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.bottom-logs .no-logs {
+  color: #6b7280;
+}
+
+/* Prevent layout shifts */
+.app-container {
+  contain: layout;
+}
+
+.map-wrapper {
+  contain: layout;
+}
+
+/* Loading state styles */
+.map-wrapper.loading {
+  background-color: #1f2937;
+  background-image: 
+    linear-gradient(45deg, transparent 25%, rgba(255,255,255,.1) 25%), 
+    linear-gradient(-45deg, transparent 25%, rgba(255,255,255,.1) 25%), 
+    linear-gradient(45deg, rgba(255,255,255,.1) 75%, transparent 75%), 
+    linear-gradient(-45deg, rgba(255,255,255,.1) 75%, transparent 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  animation: loading 1s linear infinite;
+}
+
+@keyframes loading {
+  0% { background-position: 0 0, 0 10px, 10px -10px, -10px 0px; }
+  100% { background-position: 20px 20px, 20px 30px, 30px 10px, 10px 20px; }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    min-width: 100%;
+    max-width: 100%;
+    resize: vertical;
+    min-height: 200px;
+    max-height: 400px;
+  }
+  
+  .map-container {
+    min-width: 100%;
+  }
+  
+  .map-canvas {
+    width: 100%;
+    max-width: 800px;
+    height: 400px;
+  }
+}
