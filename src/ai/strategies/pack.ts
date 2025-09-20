@@ -76,8 +76,9 @@ export class PackStrategy extends BaseStrategy {
         command.acceleration = 1;
       }
     } else {
-      if (leader.speed > 0) {
-        command.acceleration = -1;
+      // Perfect distance, maintain optimal speed
+      if (leader.speed > 1) {
+        command.acceleration = -1; // Brake to maintain optimal speed
       }
     }
 
@@ -122,13 +123,15 @@ export class PackStrategy extends BaseStrategy {
       const escapeDirection = this.getEscapeDirection(follower, leader);
       if (escapeDirection !== follower.direction && this.canRotate(follower)) {
         command.rotate = this.getRotationAngle(follower.direction, escapeDirection);
-      } else if (follower.speed < follower.maxSpeed) {
-        command.acceleration = 1;
+      } else if (follower.speed > 0) {
+        command.acceleration = -1; // Brake to avoid collision
       }
     } else {
-      // Good distance, maintain speed
+      // Good distance, maintain optimal speed
       if (follower.speed > 1) {
-        command.acceleration = -1;
+        command.acceleration = -1; // Brake to maintain formation
+      } else if (follower.speed < 1) {
+        command.acceleration = 1; // Accelerate to keep up
       }
     }
 

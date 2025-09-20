@@ -144,10 +144,18 @@ export abstract class BaseStrategy {
     const targetDirection = this.getDirectionToZone(ship, zone);
     const rotationAngle = this.getRotationAngle(ship.direction, targetDirection);
     
+    // Smart acceleration: accelerate if speed < 2, brake if speed > 3
+    let acceleration = 0;
+    if (ship.speed < 2) {
+      acceleration = 1; // Accelerate
+    } else if (ship.speed > 3) {
+      acceleration = -1; // Brake
+    }
+    
     return {
       id: ship.id,
       rotate: rotationAngle,
-      acceleration: ship.speed < 2 ? 1 : 0, // Accelerate if not at max speed
+      acceleration: acceleration,
       cannonShoot: undefined
     };
   }

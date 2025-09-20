@@ -66,9 +66,11 @@ export class KiterStrategy extends BaseStrategy {
         command.acceleration = 1;
       }
     } else {
-      // Perfect distance, maintain speed
+      // Perfect distance, maintain optimal speed
       if (ship.speed > 1) {
-        command.acceleration = -1;
+        command.acceleration = -1; // Brake to maintain optimal speed
+      } else if (ship.speed < 1) {
+        command.acceleration = 1; // Accelerate to optimal speed
       }
     }
 
